@@ -1,23 +1,10 @@
 import React from "react";
+import UpdateList from "./UpdateList";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function Lists(props) {
-  const listrows = [];
-
-  props.alldata.forEach((element) => {
-    listrows.push(
-      <tr key={element.id}>
-        <td>{element.id}</td>
-        <td>{element.title}</td>
-        <td>{element.author}</td>
-        <td></td>
-        <td></td>
-      </tr>
-    );
-  });
-
   return (
-    <table className="table table-striped mt-3">
+    <table className="table">
       <thead>
         <tr>
           <th>#</th>
@@ -27,7 +14,25 @@ function Lists(props) {
           <th>Delete</th>
         </tr>
       </thead>
-      <tbody>{listrows}</tbody>
+      <tbody>
+        {props.alldata.map((element) => (
+          <tr key={element.id}>
+            <td>{element.id}</td>
+            <td>{element.title}</td>
+            <td>{element.author}</td>
+            <td>
+              <UpdateList
+                elementId={element.id}
+                singledata={props.singledata}
+                getList={props.getList}
+                updateList={props.updateList}
+                handleChange={props.handleChange}
+              />
+            </td>
+            <td></td>
+          </tr>
+        ))}
+      </tbody>
     </table>
   );
 }
